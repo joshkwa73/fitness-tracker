@@ -13,17 +13,18 @@ def add_workout(workouts):
         return
 
     workouts.append(workout)
-    print(f'"{workout}" added successfully.')
+    print(f'Workout "{workout}" added successfully.')
 
 
 def view_workouts(workouts):
+    print("\n=== Logged Workouts ===")
+
     if not workouts:
         print("No workouts logged yet.")
         return
 
-    print("\nLogged Workouts:")
     for index, workout in enumerate(workouts, start=1):
-        print(f"{index}. {workout}")
+        print(f"{index}. {workout}".title())
 
 
 def main():
@@ -31,17 +32,17 @@ def main():
 
     while True:
         display_menu()
-        choice = input("Choose an option: ").strip()
+        choice = input("Choose an option (1-3): ").strip()
 
         if choice == "1":
             add_workout(workouts)
         elif choice == "2":
             view_workouts(workouts)
         elif choice == "3":
-            print("Goodbye.")
+            print("Exiting Fitness Tracker. Goodbye.")
             break
         else:
-            print("Invalid option. Please choose 1, 2, or 3.")
+            print("Invalid option. Please enter 1, 2, or 3.")
 
 
 if __name__ == "__main__":
